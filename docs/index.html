@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Stwdy">
 <meta name="theme-color" content="#101218">
@@ -11,11 +12,11 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="bg"></div>
+<div id="bg"></div><div id="wall"></div><div id="vig"></div>
 
 <nav id="nav" aria-label="Sections">
   <div class="tabs" role="tablist">
-    <button data-view="home" class="on">Home</button>
+    <button data-view="home">Home</button>
     <button data-view="focus">Focus</button>
     <button data-view="ambient">Ambient</button>
     <span class="sep"></span>
@@ -24,122 +25,129 @@
     <button data-view="stats">Stats</button>
     <button data-view="settings">Settings</button>
   </div>
-  <button id="zenBtn" class="ghost" title="Zen mode">Zen</button>
+  <div class="navR">
+    <button id="navTimer" class="ghost" hidden aria-label="Running timer"></button>
+    <button id="fsBtn" class="ghost" hidden title="Fullscreen (F)">⤢</button>
+    <button id="zenBtn" class="ghost" title="Zen mode (Z)">Zen</button>
+  </div>
 </nav>
 <button id="zenExit" class="ghost" hidden>Exit Zen</button>
 
 <main>
-  <!-- HOME -->
-  <section id="home" class="view on">
-    <h1 id="greeting"></h1>
-    <div class="clock" id="homeClock"></div>
-    <p class="quote" data-quote></p>
-    <div class="row wrap">
-      <div class="card ringCard">
-        <div class="ringWrap small"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" cx="50" cy="50" r="44"/></svg><span class="rt" data-time></span></div>
-        <div class="col">
-          <span class="muted" data-modeLabel></span>
-          <div class="row"><button class="btn primary" data-toggle></button><button class="btn" data-go="focus">Open Focus</button></div>
+<!-- HOME -->
+<section id="home" class="view">
+  <h1 id="greeting"></h1>
+  <div class="clock hero" id="homeClock" data-flag="homeClock" role="timer"></div>
+  <p class="quote" data-quote data-flag="homeQuote" title="Tap for next quote"></p>
+  <div id="homeRing" data-flag="homeRing" class="homeRing">
+    <div class="ringWrap"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46" pathLength="100"/></svg><div class="tdigits" data-time role="timer"></div></div>
+    <p class="muted center" data-modeLabel></p>
+    <div class="row wrap"><button class="btn primary big" data-toggle></button><button class="btn" data-go="focus">Open Focus</button></div>
+  </div>
+  <div class="grid two">
+    <div class="card"><span class="muted">Most Important Task</span><p class="big" id="homeMit">None set</p><div class="row"><button class="btn" id="homeMitDone" hidden>Mark done</button><button class="btn" data-go="tasks">Tasks</button></div></div>
+    <div class="card"><span class="muted" id="homeScore"></span>
+      <div class="pbar"><i id="homeRoundsBar"></i></div><span class="muted" id="homeRounds"></span>
+      <div class="pbar"><i id="homeMinBar"></i></div><span class="muted" id="homeMin"></span></div>
+  </div>
+</section>
+
+<!-- FOCUS -->
+<section id="focus" class="view">
+  <div class="focusStage" id="focusStage">
+    <div class="slot" data-slot="TL"></div>
+    <div class="slot" data-slot="TR"></div>
+    <div class="panelWrap" id="panelWrap">
+      <div class="panel" id="panel" data-fbox>
+        <div class="phead"><span class="brand">Stwdy</span>
+          <div class="seg" id="modeSeg" data-flag="showModes"><button data-mode="focus">Focus</button><button data-mode="short">Short</button><button data-mode="long">Long</button></div>
+          <select id="presetSel" data-flag="showPresets" aria-label="Preset"></select></div>
+        <div id="stage" class="stage">
+          <p class="caption" data-flag="showCaption" data-modeLabel></p>
+          <div class="ringWrap"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46" pathLength="100"/></svg><div class="tdigits" data-time role="timer"></div></div>
+          <p class="muted mono" id="elapsed" data-flag="showElapsed"></p>
         </div>
+        <div class="pbar wide" data-flag="showProgress"><i id="pfill"></i></div>
+        <div class="dots" id="dots" data-flag="showDots"></div>
+        <div class="row2"><input id="intention" class="field" data-flag="showIntention" placeholder="Intention for this block" maxlength="120"><button id="mitPill" class="ghost" data-flag="showTask"></button></div>
+        <div class="row ctrl">
+          <button class="btn round" id="resetBtn" data-flag="showReset" title="Reset (R)" aria-label="Reset">↺</button>
+          <button class="btn primary big" data-toggle></button>
+          <button class="btn round" id="skipBtn" data-flag="showSkip" title="Skip (S)" aria-label="Skip">⏭</button>
+        </div>
+        <p class="suggest center" id="suggest" data-flag="showBreakIdea"></p>
+        <div class="row adj" data-flag="showAdjust"><button class="btn" data-adj="-1">−1m</button><button class="btn" data-adj="5">+5m</button><button class="btn" data-adj="15">+15m</button></div>
       </div>
-      <div class="card">
-        <span class="muted">Most Important Task</span>
-        <p class="big" id="homeMit">None set</p>
-        <span class="muted" id="homeScore"></span>
-      </div>
     </div>
-  </section>
+    <div class="slot" data-slot="BL"></div>
+    <div class="slot" data-slot="BR"></div>
+  </div>
+  <div id="cwHold" hidden>
+    <div class="cw" data-fbox data-w="clock"><div class="clock sm" id="cwClock" role="timer"></div><span class="muted" id="cwDate"></span></div>
+    <div class="cw" data-fbox data-w="quote"><p class="cwq" data-quote title="Tap for next quote"></p></div>
+    <div class="cw" data-fbox data-w="stats"><b id="cwStats"></b><span class="muted" id="cwStats2"></span></div>
+    <div class="cw" data-fbox data-w="tasks"><span class="muted">Up next</span><ul class="plain" id="cwTasks"></ul></div>
+  </div>
+</section>
 
-  <!-- FOCUS -->
-  <section id="focus" class="view">
-    <div class="seg" id="modeSeg">
-      <button data-mode="focus" class="on">Focus</button>
-      <button data-mode="short">Short Break</button>
-      <button data-mode="long">Long Break</button>
-    </div>
-    <select id="presetSel" class="pill" aria-label="Preset"></select>
-    <div class="ringWrap"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg>
-      <div class="rtBox"><span class="rt" data-time></span><span class="muted" data-modeLabel></span></div></div>
-    <div class="dots" id="dots"></div>
-    <input id="intention" class="field" placeholder="What are you focusing on?" maxlength="120">
-    <div class="row ctrl">
-      <button class="btn round" id="resetBtn" title="Reset">↺</button>
-      <button class="btn primary big" data-toggle></button>
-      <button class="btn round" id="skipBtn" title="Skip">⏭</button>
-    </div>
-    <div class="row adj">
-      <button class="btn" data-adj="-1">−1m</button><button class="btn" data-adj="5">+5m</button><button class="btn" data-adj="15">+15m</button>
-    </div>
-    <p class="muted center" id="mitPill"></p>
-    <p class="suggest center" id="suggest"></p>
-  </section>
+<!-- AMBIENT -->
+<section id="ambient" class="view">
+  <div class="ambBox" id="ambBox" data-fbox>
+    <p class="muted" id="ambGreet" data-flag="ambGreeting"></p>
+    <div class="clock xl" id="ambClock" role="timer"></div>
+    <p class="muted" id="ambDate" data-flag="ambDate"></p>
+    <p class="muted" id="ambLabel" data-flag="ambLabel">Make space for what matters</p>
+    <p class="quote" data-quote data-flag="ambQuote"></p>
+    <button class="ghost" id="ambTimer" hidden></button>
+  </div>
+</section>
 
-  <!-- AMBIENT -->
-  <section id="ambient" class="view">
-    <div class="clock xl" id="ambClock"></div>
-    <div class="muted center" id="ambDate"></div>
-    <p class="quote" data-quote></p>
-    <p class="muted center" id="ambFocus"></p>
-  </section>
+<!-- TASKS -->
+<section id="tasks" class="view narrow">
+  <div class="card">
+    <div class="row"><input id="taskIn" class="field" placeholder="Add a task" maxlength="200"><button class="btn primary" id="taskAdd">Add</button></div>
+    <details><summary>Paste multiple lines</summary><textarea id="bulkIn" class="field" rows="4" placeholder="One task per line"></textarea><button class="btn" id="bulkAdd">Add lines</button></details>
+  </div>
+  <div class="seg" id="taskFilter"><button data-f="all">All</button><button data-f="open">Open</button><button data-f="done">Done</button></div>
+  <ul id="taskList" class="list"></ul>
+  <div class="row between"><span class="muted" id="taskCount"></span><button class="btn" id="clearDone">Clear completed</button></div>
+</section>
 
-  <!-- TASKS -->
-  <section id="tasks" class="view narrow">
-    <div class="card">
-      <div class="row"><input id="taskIn" class="field" placeholder="Add a task" maxlength="200"><button class="btn primary" id="taskAdd">Add</button></div>
-      <details><summary>Paste multiple</summary>
-        <textarea id="bulkIn" class="field" rows="4" placeholder="One task per line"></textarea>
-        <button class="btn" id="bulkAdd">Add lines</button></details>
-    </div>
-    <ul id="taskList" class="list"></ul>
-    <div class="row between"><span class="muted" id="taskCount"></span><button class="btn" id="clearDone">Clear completed</button></div>
-  </section>
+<!-- NOTES -->
+<section id="notes" class="view narrow">
+  <div class="card"><textarea id="notepad" class="field pad" placeholder="Scratchpad…"></textarea>
+  <div class="row between"><span class="muted" id="noteCount"></span><button class="btn" id="noteCopy">Copy</button></div></div>
+</section>
 
-  <!-- NOTES -->
-  <section id="notes" class="view narrow">
-    <div class="card"><textarea id="notepad" class="field pad" placeholder="Scratchpad…"></textarea>
-    <span class="muted" id="noteCount"></span></div>
-  </section>
+<!-- STATS -->
+<section id="stats" class="view narrow">
+  <div class="grid">
+    <div class="card"><span class="muted">Focus time</span><b id="stFocus"></b></div>
+    <div class="card"><span class="muted">Break time</span><b id="stBreak"></b></div>
+    <div class="card"><span class="muted">Tasks done</span><b id="stTasks"></b></div>
+    <div class="card"><span class="muted">Rounds</span><b id="stRounds"></b></div>
+    <div class="card"><span class="muted">Focus score</span><b id="stScore"></b></div>
+    <div class="card"><span class="muted">Streak</span><b id="stStreak"></b></div>
+  </div>
+  <div class="card"><span class="muted">Last 7 days · focus minutes</span><div class="chart" id="chart"></div><span class="muted" id="weekSum"></span></div>
+  <div class="grid">
+    <div class="card"><span class="muted">All-time focus</span><b id="stAll"></b></div>
+    <div class="card"><span class="muted">Best day</span><b id="stBest"></b></div>
+    <div class="card"><span class="muted">Avg per active day</span><b id="stAvg"></b></div>
+  </div>
+  <div class="card"><span class="muted">Today's sessions</span><ul class="plain" id="sessions"></ul></div>
+  <div class="row wrap"><button class="btn" id="csvBtn">Export CSV</button><button class="btn danger" id="resetStats">Reset stats</button></div>
+</section>
 
-  <!-- STATS -->
-  <section id="stats" class="view narrow">
-    <div class="grid">
-      <div class="card"><span class="muted">Focus time</span><b id="stFocus"></b></div>
-      <div class="card"><span class="muted">Break time</span><b id="stBreak"></b></div>
-      <div class="card"><span class="muted">Tasks done</span><b id="stTasks"></b></div>
-      <div class="card"><span class="muted">Rounds</span><b id="stRounds"></b></div>
-      <div class="card"><span class="muted">Focus score</span><b id="stScore"></b></div>
-      <div class="card"><span class="muted">Streak</span><b id="stStreak"></b></div>
-    </div>
-    <div class="card"><span class="muted">Last 7 days (focus)</span><div class="chart" id="chart"></div></div>
-    <div class="row"><button class="btn" id="csvBtn">Export CSV</button><button class="btn danger" id="resetStats">Reset stats</button></div>
-  </section>
-
-  <!-- SETTINGS -->
-  <section id="settings" class="view narrow">
-    <div class="card form" id="setForm">
-      <h3>Timer</h3>
-      <label>Focus (min)<input type="number" min="1" max="240" data-set="focus"></label>
-      <label>Short break<input type="number" min="1" max="60" data-set="short"></label>
-      <label>Long break<input type="number" min="1" max="90" data-set="long"></label>
-      <label>Rounds before long<input type="number" min="1" max="12" data-set="rounds"></label>
-      <label>Daily round goal<input type="number" min="1" max="16" data-set="goal"></label>
-      <label>Auto-start next<input type="checkbox" data-set="autoStart"></label>
-      <label>Sounds<input type="checkbox" data-set="sound"></label>
-      <h3>Appearance</h3>
-      <label>Theme<select data-set="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      <label>Palette<select data-set="palette"><option value="neutral">Neutral</option><option value="pastel">Pastel</option><option value="vibrant">Vibrant</option></select></label>
-      <label>Accent hue<input type="range" min="0" max="360" data-set="hue"></label>
-      <label>Background<select data-set="bg"><option value="mesh">Accent mesh</option><option value="dusk">Dusk</option><option value="ocean">Ocean</option><option value="graphite">Graphite</option></select></label>
-      <label>Glass blur<input type="range" min="0" max="50" data-set="blur"></label>
-      <label>Glass opacity<input type="range" min="2" max="40" data-set="glass"></label>
-      <label>Background dim<input type="range" min="0" max="60" data-set="dim"></label>
-      <h3>Home</h3>
-      <label>Your name<input type="text" data-set="name" maxlength="30"></label>
-      <label>24-hour clock<input type="checkbox" data-set="h24"></label>
-      <label>Quote every (min)<input type="number" min="1" max="120" data-set="quoteMin"></label>
-    </div>
-  </section>
+<!-- SETTINGS -->
+<section id="settings" class="view narrow">
+  <div class="seg scroll" id="setNav"></div>
+  <div class="card form" id="setBody"></div>
+  <input type="file" id="wallFile" accept="image/*" hidden>
+  <input type="file" id="importFile" accept="application/json" hidden>
+</section>
 </main>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>
 </html>
